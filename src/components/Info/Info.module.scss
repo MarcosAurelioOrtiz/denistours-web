@@ -1,10 +1,9 @@
-// src/components/Info/Info.module.scss
 @use '@/styles/variables' as *;
 @use '@/styles/mixins' as *;
 
 .infoSection {
   padding: 6rem 1.5rem;
-  background-color: #F8FAFC; // Fondo gris ultra claro para que resalten las tarjetas
+  background-color: #F8FAFC;
 
   .container {
     max-width: 1200px;
@@ -37,20 +36,18 @@
     }
   }
 
-  // BENTO BOX GRID
   .bentoGrid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 1.5rem;
 
     @include respond-to('desktop') {
-      grid-template-columns: 1.2fr 1fr; // Columna izquierda más ancha
+      grid-template-columns: 1.2fr 1fr;
       grid-template-rows: repeat(2, auto);
     }
   }
 }
 
-// 1. TARJETA GIGANTE (UBICACIÓN)
 .locationCard {
   position: relative;
   border-radius: $radius-lg;
@@ -62,25 +59,29 @@
   padding: 3rem 2.5rem;
 
   @include respond-to('desktop') {
-    grid-row: span 2; // Ocupa las dos filas de la derecha
+    grid-row: span 2;
   }
 
   .bgImage {
     position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
+    top: 0; 
+    left: 0;
+    width: 100%; 
+    height: 100%;
     z-index: 1;
 
-    img {
-      width: 100%; height: 100%;
+    .infoImage {
       object-fit: cover;
       transition: transform 0.6s ease;
     }
 
     .overlay {
       position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
+      top: 0; 
+      left: 0;
+      width: 100%; 
+      height: 100%;
+      z-index: 2;
       background: linear-gradient(
         to top, 
         rgba(15, 23, 42, 0.95) 0%, 
@@ -89,13 +90,13 @@
     }
   }
 
-  &:hover .bgImage img {
+  &:hover .bgImage .infoImage {
     transform: scale(1.05);
   }
 
   .content {
     position: relative;
-    z-index: 2;
+    z-index: 3;
     color: $color-white;
     display: flex;
     flex-direction: column;
@@ -150,7 +151,6 @@
   }
 }
 
-// ESTILOS COMPARTIDOS PARA TARJETAS DERECHAS
 .hoursCard, .coverageCard {
   background: $color-white;
   border-radius: $radius-lg;
@@ -182,7 +182,6 @@
   }
 }
 
-// 2. TARJETA APILADA (HORARIOS)
 .hoursCard {
   .scheduleList {
     display: flex;
@@ -219,14 +218,13 @@
         font-size: 0.95rem;
 
         &.highlight {
-          color: $color-primary; // Resalta el 24/7
+          color: $color-primary;
         }
       }
     }
   }
 }
 
-// 3. TARJETA APILADA (COBERTURA)
 .coverageCard {
   p {
     color: $color-text-muted;

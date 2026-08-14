@@ -1,4 +1,3 @@
-// src/app/nosotros/nosotros.module.scss
 @use '@/styles/variables' as *;
 @use '@/styles/mixins' as *;
 
@@ -8,11 +7,10 @@
   padding-bottom: 6rem;
 }
 
-// Banner Superior Estilo Premium
+// Banner Superior
 .heroBanner {
   position: relative;
   
-  // Separamos el background para arreglar el bug de la imagen en móviles
   background-image: linear-gradient(
     to bottom, 
     rgba(15, 23, 42, 0.95) 0%, 
@@ -21,11 +19,8 @@
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
-  
-  // POR DEFECTO EN MÓVILES: Comportamiento normal para que no se descuadre
   background-attachment: scroll; 
   
-  // ESTANDARIZACIÓN DE ALTURA (Mismo tamaño en móviles)
   min-height: 480px; 
   padding: 8rem 1.5rem 3rem 1.5rem; 
   
@@ -41,8 +36,8 @@
   box-shadow: 0 20px 40px rgba(0,0,0,0.1);
 
   @include respond-to('tablet') {
-    min-height: 550px; // Altura exacta compartida para computadoras
-    background-attachment: fixed; // Activamos el efecto Parallax solo en PC
+    min-height: 550px;
+    background-attachment: fixed;
   }
   
   .badge {
@@ -156,16 +151,18 @@
 
   .imageContent {
     position: relative;
-    border-radius: $radius-lg;
-    overflow: visible;
 
-    img {
+    .imageWrapper {
+      position: relative;
       width: 100%;
-      height: auto;
-      object-fit: cover;
       aspect-ratio: 4/5;
       border-radius: $radius-lg;
+      overflow: hidden;
       box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+
+      .storyImage {
+        object-fit: cover;
+      }
     }
 
     .floatingCard {
@@ -208,12 +205,12 @@
 }
 
 // ------------------------------
-// SECCIÓN: VALORES (DISEÑO PREMIUM OSCURO)
+// SECCIÓN: VALORES
 // ------------------------------
 .valuesSection {
-  background: #0F172A; // Azul noche súper elegante
+  background: #0F172A;
   padding: 6rem 2rem;
-  border-radius: 40px; // Bordes orgánicos y modernos
+  border-radius: 40px;
   position: relative;
   overflow: hidden;
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
@@ -239,7 +236,7 @@
     h2 {
       font-size: 2.8rem;
       font-weight: 900;
-      color: $color-white; // Letras blancas para el fondo oscuro
+      color: $color-white;
       margin-bottom: 1rem;
       letter-spacing: -1px;
     }
@@ -263,26 +260,24 @@
     }
   }
 
-  // Tarjeta Oscura Estilo Glassmorphism
   .valueCard {
-    background: rgba(255, 255, 255, 0.03); // Fondo casi transparente
-    border: 1px solid rgba(255, 255, 255, 0.05); // Borde de cristal
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
     backdrop-filter: blur(10px);
     padding: 3.5rem 2.5rem;
     border-radius: $radius-lg;
-    text-align: left; // Alineación izquierda
+    text-align: left;
     position: relative;
     overflow: hidden;
     transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 
-    // Número gigante de fondo
     .watermark {
       position: absolute;
       top: -20px;
       right: -10px;
       font-size: 8rem;
       font-weight: 900;
-      color: rgba(255, 255, 255, 0.02); // Súper tenue
+      color: rgba(255, 255, 255, 0.02);
       line-height: 1;
       pointer-events: none;
       transition: all 0.5s ease;
@@ -292,11 +287,11 @@
     &:hover {
       transform: translateY(-10px);
       background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(202, 76, 91, 0.3); // El borde se ilumina del color primary
+      border-color: rgba(202, 76, 91, 0.3);
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
 
       .watermark {
-        color: rgba(202, 76, 91, 0.05); // El número se tiñe un poco de terracota
+        color: rgba(202, 76, 91, 0.05);
         transform: scale(1.05);
       }
 
@@ -311,7 +306,7 @@
       width: 65px;
       height: 65px;
       margin-bottom: 2rem;
-      border-radius: 18px; // Forma de "Squircle"
+      border-radius: 18px;
       background: rgba(202, 76, 91, 0.15);
       color: $color-primary;
       display: flex;

@@ -1,7 +1,7 @@
-// src/components/Tours/Tours.tsx
 'use client';
 
 import { Clock } from 'lucide-react';
+import Image from 'next/image';
 import styles from './Tours.module.scss';
 
 interface Tour {
@@ -63,14 +63,17 @@ export default function Tours() {
           {TOURS_DATA.map((tour) => (
             <article key={tour.id} className={styles.card}>
               
-              {/* Fondo de la Tarjeta (Imagen al 100%) */}
               <div className={styles.cardBg}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={tour.image} alt={tour.title} />
+                <Image 
+                  src={tour.image} 
+                  alt={tour.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                  className={styles.tourImage}
+                />
                 <div className={styles.overlay}></div>
               </div>
 
-              {/* Contenido Flotante */}
               <div className={styles.cardContent}>
                 <div className={styles.badge}>
                   <Clock size={14} />
@@ -81,6 +84,7 @@ export default function Tours() {
                 <p>{tour.description}</p>
                 
                 <button 
+                  type="button"
                   className={styles.btnQuote}
                   onClick={() => handleQuoteTour(tour.title)}
                 >

@@ -1,7 +1,7 @@
-// src/app/galeria/page.tsx
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
 import { Camera, MapPin } from 'lucide-react';
@@ -53,6 +53,7 @@ export default function GaleriaPage() {
             {CATEGORIES.map(category => (
               <button 
                 key={category}
+                type="button"
                 className={activeFilter === category ? styles.active : ''}
                 onClick={() => setActiveFilter(category)}
               >
@@ -66,8 +67,13 @@ export default function GaleriaPage() {
             {filteredImages.length > 0 ? (
               filteredImages.map((img) => (
                 <div key={img.id} className={`${styles.galleryItem} ${styles[img.span]}`}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={img.src} alt={img.location} />
+                  <Image 
+                    src={img.src} 
+                    alt={img.location}
+                    fill
+                    sizes="(max-width: 768px) 50vw, (max-width: 1200px) 25vw, 300px"
+                    className={styles.galleryImage}
+                  />
                   
                   <div className={styles.overlay}>
                     <div className={styles.overlayContent}>

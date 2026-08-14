@@ -1,13 +1,12 @@
-// src/app/tours/page.tsx
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
-import { Star, CalendarDays, Clock } from 'lucide-react'; // Nuevos íconos
+import { Star, CalendarDays, Clock } from 'lucide-react';
 import styles from './tours.module.scss';
 
-// Catálogo enriquecido con calificaciones, fechas y horarios
 const ALL_TOURS = [
   {
     id: 1,
@@ -117,6 +116,7 @@ export default function ToursPage() {
             {CATEGORIES.map(category => (
               <button 
                 key={category}
+                type="button"
                 className={activeFilter === category ? styles.active : ''}
                 onClick={() => setActiveFilter(category)}
               >
@@ -129,14 +129,18 @@ export default function ToursPage() {
             {filteredTours.map(tour => (
               <article key={tour.id} className={styles.card}>
                 <div className={styles.imageBox}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={tour.image} alt={tour.title} />
+                  <Image 
+                    src={tour.image} 
+                    alt={tour.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    className={styles.tourImage}
+                  />
                   <span className={styles.durationBadge}>{tour.duration}</span>
                 </div>
                 
                 <div className={styles.content}>
                   
-                  {/* Fila 1: Categoría y Estrellas */}
                   <div className={styles.headerRow}>
                     <span className={styles.category}>{tour.category}</span>
                     <div className={styles.rating}>
@@ -146,10 +150,8 @@ export default function ToursPage() {
                     </div>
                   </div>
 
-                  {/* Título */}
                   <h3>{tour.title}</h3>
 
-                  {/* Fila 2: Logística (Días y Horas) */}
                   <div className={styles.infoRow}>
                     <div className={styles.infoItem}>
                       <CalendarDays size={14} />
@@ -161,10 +163,8 @@ export default function ToursPage() {
                     </div>
                   </div>
 
-                  {/* Descripción corta */}
                   <p>{tour.description}</p>
                   
-                  {/* Footer de tarjeta (Precio y Botón) */}
                   <div className={styles.footer}>
                     <div className={styles.price}>
                       <span>Desde</span>

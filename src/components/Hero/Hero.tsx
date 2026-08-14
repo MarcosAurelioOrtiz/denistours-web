@@ -1,7 +1,7 @@
-// src/components/Hero/Hero.tsx
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import styles from './Hero.module.scss';
 
 export default function Hero() {
@@ -10,20 +10,31 @@ export default function Hero() {
   const [date, setDate] = useState('');
 
   const handleSearch = () => {
-    console.log('Campos seleccionados:', { destination, people, date });
+    console.log('Search payload:', { destination, people, date });
   };
 
   return (
     <section className={styles.hero} id="inicio">
+      
+      {/* Background image optimized for LCP (Largest Contentful Paint) */}
+      <Image
+        src="/HeroSection.PNG"
+        alt="Oaxaca Tours Background"
+        fill
+        priority 
+        className={styles.backgroundImage}
+      />
+      
+      {/* Gradient overlay for text readability */}
+      <div className={styles.overlay} />
+
       <div className={styles.content}>
         <h1>
           Explora las maravillas de <span className={styles.highlight}>Oaxaca</span> a tu ritmo
         </h1>
         <p>Tours guiados, transporte seguro y experiencias a la medida con expertos 100% locales.</p>
 
-        {/* Buscador de Viajes */}
         <div className={styles.widget}>
-          
           <div className={styles.inputGroup}>
             <label>Destino</label>
             <select value={destination} onChange={(e) => setDestination(e.target.value)}>
@@ -55,7 +66,7 @@ export default function Hero() {
             />
           </div>
 
-          <button className={styles.submitBtn} onClick={handleSearch}>
+          <button type="button" className={styles.submitBtn} onClick={handleSearch}>
             Buscar experiencias
           </button>
         </div>

@@ -1,7 +1,7 @@
-// src/components/Info/Info.tsx
 'use client';
 
 import { MapPin, Clock, Globe, ArrowRight, CalendarDays, PhoneCall } from 'lucide-react';
+import Image from 'next/image';
 import styles from './Info.module.scss';
 
 export default function Info() {
@@ -14,14 +14,17 @@ export default function Info() {
           <h2>Siempre listos para tu viaje</h2>
         </div>
 
-        {/* Diseño tipo Bento Box (Asimétrico y moderno) */}
         <div className={styles.bentoGrid}>
           
-          {/* Tarjeta Gigante: Ubicación (Ocupa todo el alto en PC) */}
           <div className={styles.locationCard}>
             <div className={styles.bgImage}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/BaseCentral.png" alt="Oficina DenisTours" />
+              <Image 
+                src="/BaseCentral.png" 
+                alt="Oficina DenisTours" 
+                fill
+                sizes="(max-width: 1024px) 100vw, 60vw"
+                className={styles.infoImage}
+              />
               <div className={styles.overlay}></div>
             </div>
             
@@ -48,7 +51,6 @@ export default function Info() {
             </div>
           </div>
 
-          {/* Tarjeta Apilada 1: Horarios */}
           <div className={styles.hoursCard}>
             <div className={styles.cardHeader}>
               <Clock size={24} className={styles.icon} />
@@ -68,7 +70,6 @@ export default function Info() {
             </div>
           </div>
 
-          {/* Tarjeta Apilada 2: Cobertura */}
           <div className={styles.coverageCard}>
             <div className={styles.cardHeader}>
               <Globe size={24} className={styles.icon} />

@@ -1,10 +1,8 @@
-// src/components/Gallery/Gallery.tsx
 'use client';
 
+import Image from 'next/image';
 import styles from './Gallery.module.scss';
 
-// Arreglo optimizado para un mosaico perfecto sin espacios en blanco
-// ¡Ahora con etiquetas de ubicación dinámicas!
 const GALLERY_IMAGES = [
   { id: 1, src: '/SierraJuarez.png', type: 'large', location: 'Hierve el Agua' },
   { id: 2, src: '/SierraJuarez.png', type: 'tall', location: 'Monte Albán' },
@@ -28,11 +26,15 @@ export default function Gallery() {
           {GALLERY_IMAGES.map((img) => (
             <div key={img.id} className={`${styles.item} ${img.type ? styles[img.type] : ''}`}>
               
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={img.src} alt={`Experiencia DenisTours en ${img.location}`} />
+              <Image 
+                src={img.src} 
+                alt={`Experiencia DenisTours en ${img.location}`}
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                className={styles.galleryImage}
+              />
               
               <div className={styles.overlay}>
-                {/* Aquí inyectamos la ubicación dinámica de cada foto */}
                 <span>{img.location}</span>
               </div>
               

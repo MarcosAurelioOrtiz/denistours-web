@@ -1,8 +1,8 @@
-// src/app/nosotros/page.tsx
 'use client';
 
 import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
+import Image from 'next/image';
 import { ShieldCheck, Map, HeartHandshake, Award } from 'lucide-react';
 import styles from './nosotros.module.scss';
 
@@ -60,8 +60,15 @@ export default function NosotrosPage() {
             </div>
 
             <div className={styles.imageContent}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/NuestraHistoria.png" alt="Equipo de DenisTours Oaxaca" />
+              <div className={styles.imageWrapper}>
+                <Image 
+                  src="/NuestraHistoria.png" 
+                  alt="Equipo de DenisTours Oaxaca" 
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className={styles.storyImage}
+                />
+              </div>
               
               {/* Tarjeta flotante de RNT */}
               <div className={styles.floatingCard}>

@@ -1,7 +1,7 @@
-// src/components/About/About.tsx
 'use client';
 
 import { CheckCircle2, Award } from 'lucide-react';
+import Image from 'next/image';
 import styles from './About.module.scss';
 
 export default function About() {
@@ -9,14 +9,17 @@ export default function About() {
     <section className={styles.aboutSection} id="nosotros">
       <div className={styles.container}>
 
-        {/* Columna Izquierda: Imagen y Sello Flotante */}
         <div className={styles.imageContainer}>
           <div className={styles.imageBox}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/NuestraHistoria.png" alt="Guía experto de DenisTours en Oaxaca" />
+            <Image 
+              src="/NuestraHistoria.png" 
+              alt="Guía experto de DenisTours en Oaxaca"
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className={styles.aboutImage}
+            />
           </div>
           
-          {/* Sello Flotante de Confianza (RNT) */}
           <div className={styles.badgeRNT}>
             <div className={styles.icon}>
               <Award size={32} strokeWidth={2.5} />
@@ -28,7 +31,6 @@ export default function About() {
           </div>
         </div>
 
-        {/* Columna Derecha: Textos y Beneficios */}
         <div className={styles.content}>
           <span className={styles.subtitle}>Nuestra Historia</span>
           <h2>Compartimos la magia de Oaxaca con el mundo</h2>

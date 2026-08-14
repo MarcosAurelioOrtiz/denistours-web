@@ -1,0 +1,174 @@
+// src/components/Tours/Tours.module.scss
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.toursSection {
+  padding: 6rem 1.5rem;
+  background-color: $color-light;
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 4rem;
+
+    .subtitle {
+      color: $color-primary;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      color: $color-dark;
+      font-weight: 800;
+      letter-spacing: -1px;
+
+      @include respond-to('tablet') {
+        font-size: 3.2rem;
+      }
+    }
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+
+    @include respond-to('tablet') {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-to('desktop') {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+}
+
+// NUEVO DISEÑO: Tarjeta tipo Póster Inmersivo
+.card {
+  position: relative;
+  height: 460px; // Tarjetas más altas y elegantes
+  border-radius: $radius-lg; // Bordes más redondeados
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  cursor: pointer;
+
+  // Efecto Hover
+  &:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+
+    .cardBg img {
+      transform: scale(1.1); // Zoom a la foto
+    }
+
+    .cardContent .btnQuote {
+      background: $color-primary; // El botón se enciende
+      border-color: $color-primary;
+      color: $color-white;
+    }
+  }
+
+  // Imagen de fondo ocupando toda la tarjeta
+  .cardBg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 1;
+
+    img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    // Degradado oscuro de abajo hacia arriba para que el texto resalte
+    .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(
+        to top, 
+        rgba(15, 23, 42, 0.95) 0%, 
+        rgba(15, 23, 42, 0.6) 45%, 
+        rgba(15, 23, 42, 0.1) 100%
+      );
+    }
+  }
+
+  // Textos y botones flotando sobre la imagen
+  .cardContent {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%;
+    padding: 2rem 1.5rem;
+    z-index: 2;
+    color: $color-white;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      padding: 0.4rem 0.9rem;
+      border-radius: 100px; // Forma de pastilla
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    h3 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 0.8rem;
+      line-height: 1.1;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+
+    p {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+      // Trunca el texto a 3 líneas si es muy largo
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .btnQuote {
+      width: 100%;
+      padding: 0.85rem;
+      border-radius: $radius-sm;
+      background: rgba(255, 255, 255, 0.1); // Botón tipo cristal por defecto
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: $color-white;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      &:hover {
+        transform: scale(1.02);
+      }
+    }
+  }
+}

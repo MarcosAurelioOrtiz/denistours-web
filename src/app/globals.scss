@@ -1,0 +1,28 @@
+// src/app/globals.scss
+@use '@/styles/variables' as *;
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+/* Base del documento: Color oscuro para camuflar el rebote (rubber-banding) de iOS en el Footer */
+html {
+  background-color: #0F172A; 
+  scroll-behavior: smooth;
+}
+
+/* Cuerpo de la página: Mantiene el color claro y el comportamiento normal */
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: #0F172A;
+  color: $color-dark;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}

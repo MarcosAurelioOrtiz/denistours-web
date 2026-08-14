@@ -1,0 +1,156 @@
+// src/components/About/About.module.scss
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.aboutSection {
+  padding: 6rem 1.5rem;
+  background-color: $color-secondary; // Fondo oscuro elegante (#1E293B)
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4rem;
+    align-items: center;
+
+    @include respond-to('desktop') {
+      grid-template-columns: 1fr 1.1fr; 
+      gap: 5rem;
+    }
+  }
+}
+
+// Columna de la Imagen
+.imageContainer {
+  position: relative;
+  z-index: 1;
+
+  .imageBox {
+    border-radius: $radius-lg;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3); // Sombra más fuerte para fondo oscuro
+
+    img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      aspect-ratio: 4/5; 
+      transition: transform 0.5s ease;
+
+      &:hover {
+        transform: scale(1.05);
+      }
+    }
+  }
+
+  // Sello flotante del RNT - Efecto Cristal Oscuro
+  .badgeRNT {
+    position: absolute;
+    bottom: -1.5rem;
+    right: -1rem; 
+    background: rgba(30, 41, 59, 0.7); // Cristal ahumado
+    backdrop-filter: blur(12px); 
+    padding: 1.2rem;
+    border-radius: $radius-md;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.15); // Borde sutil
+    z-index: 2;
+
+    @include respond-to('desktop') {
+      right: -3rem; 
+      bottom: 2rem;
+      padding: 1.5rem;
+    }
+
+    .icon {
+      color: $color-primary;
+      background: rgba(202, 76, 91, 0.15); 
+      padding: 0.8rem;
+      border-radius: 50%;
+      display: flex;
+    }
+
+    .text {
+      display: flex;
+      flex-direction: column;
+
+      strong {
+        color: $color-white; // Letras blancas para contrastar
+        font-size: 1.1rem;
+        font-weight: 800;
+        
+        @include respond-to('desktop') {
+          font-size: 1.3rem;
+        }
+      }
+
+      span {
+        color: rgba(255, 255, 255, 0.7); // Subtítulo gris claro
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+    }
+  }
+}
+
+// Columna del Texto
+.content {
+  .subtitle {
+    color: $color-primary;
+    font-weight: 800;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  h2 {
+    font-size: 2.2rem;
+    color: $color-white; // Título en blanco
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.5px;
+
+    @include respond-to('desktop') {
+      font-size: 3rem;
+    }
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.85); // Párrafo gris claro
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+
+  // Lista de viñetas con palomitas
+  .featuresList {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: $color-white; // Textos de la lista en blanco
+      font-weight: 600;
+      font-size: 1.05rem;
+
+      svg {
+        color: $color-primary;
+        flex-shrink: 0;
+      }
+    }
+  }
+}

@@ -1,0 +1,270 @@
+// src/components/Reviews/Reviews.module.scss
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.reviewsSection {
+  padding: 6rem 1.5rem;
+  background-color: $color-light;
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+
+    .subtitle {
+      color: $color-primary;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      color: $color-dark;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 1rem;
+
+      @include respond-to('tablet') {
+        font-size: 3rem;
+      }
+    }
+
+    .googleBadge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: $color-white;
+      padding: 0.6rem 1.2rem;
+      border-radius: 100px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+
+      .stars {
+        display: flex;
+        gap: 0.2rem;
+      }
+      .score {
+        font-weight: 800;
+        color: $color-dark;
+        font-size: 1rem;
+      }
+      .count {
+        color: $color-text-muted;
+        font-size: 0.85rem;
+        font-weight: 500;
+      }
+    }
+  }
+
+  .carouselWrapper {
+    position: relative;
+    max-width: 850px; // Un poco más ajustado para que el texto no sea tan largo
+    margin: 0 auto;
+  }
+
+  .carouselContent {
+    overflow: hidden;
+    padding: 1rem;
+  }
+
+  // --- TARJETA ENRIQUECIDA ---
+  .reviewCard {
+    background: $color-white;
+    padding: 2.5rem;
+    border-radius: $radius-lg;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    border-top: 4px solid $color-primary; // Detalle de color en la parte superior
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+
+    // Marca de agua de comillas gigantes
+    .watermark {
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      width: 150px;
+      height: 150px;
+      color: rgba(0, 0, 0, 0.02);
+      transform: rotate(15deg);
+      z-index: 0;
+    }
+
+    .cardHeader {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+      z-index: 1;
+
+      .author {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+
+        .avatar {
+          width: 50px;
+          height: 50px;
+          border-radius: 50%;
+          background: rgba(202, 76, 91, 0.1);
+          color: $color-primary;
+          font-weight: 800;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 1.2rem;
+        }
+
+        .info {
+          strong {
+            display: block;
+            color: $color-dark;
+            font-size: 1.05rem;
+            font-weight: 800;
+          }
+          span {
+            color: $color-text-muted;
+            font-size: 0.85rem;
+            font-weight: 500;
+          }
+        }
+      }
+
+      .dateBadge {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        background: $color-light;
+        padding: 0.4rem 0.8rem;
+        border-radius: 100px;
+        color: $color-text-muted;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+    }
+
+    .tourTag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      color: $color-dark;
+      margin-bottom: 1.5rem;
+      background: rgba(0,0,0,0.03);
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      z-index: 1;
+
+      .icon { color: $color-primary; }
+      strong { font-weight: 700; }
+    }
+
+    .starsRow {
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+      margin-bottom: 1rem;
+      z-index: 1;
+
+      .verified {
+        margin-left: 0.5rem;
+        font-size: 0.75rem;
+        background: rgba(16, 185, 129, 0.1);
+        color: #10B981; // Verde de verificado
+        padding: 0.2rem 0.5rem;
+        border-radius: 4px;
+        font-weight: 700;
+      }
+    }
+
+    .comment {
+      color: $color-dark;
+      font-size: 1.15rem;
+      line-height: 1.7;
+      font-weight: 500;
+      font-style: italic;
+      margin-bottom: 2rem;
+      z-index: 1;
+    }
+
+    .footerLogo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: $color-text-muted;
+      font-weight: 600;
+      border-top: 1px solid rgba(0,0,0,0.05);
+      padding-top: 1rem;
+      z-index: 1;
+
+      .gLogo {
+        font-weight: 900;
+        color: #4285F4; // Azul Google
+        font-size: 1.2rem;
+        font-family: sans-serif;
+      }
+    }
+  }
+
+  // Controles
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 2rem;
+
+    .navBtn {
+      background: $color-white;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      color: $color-dark;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all $transition-fast;
+
+      &:hover {
+        background: $color-primary;
+        color: $color-white;
+        border-color: $color-primary;
+        transform: scale(1.08);
+      }
+    }
+
+    .dots {
+      display: flex;
+      gap: 0.5rem;
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.15);
+        border: none;
+        cursor: pointer;
+        transition: all $transition-fast;
+
+        &.active {
+          background: $color-primary;
+          width: 24px;
+          border-radius: 10px;
+        }
+      }
+    }
+  }
+}

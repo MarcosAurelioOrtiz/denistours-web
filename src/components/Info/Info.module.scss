@@ -1,0 +1,264 @@
+// src/components/Info/Info.module.scss
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.infoSection {
+  padding: 6rem 1.5rem;
+  background-color: #F8FAFC; // Fondo gris ultra claro para que resalten las tarjetas
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 4rem;
+
+    .subtitle {
+      color: $color-primary;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      color: $color-dark;
+      font-weight: 800;
+      letter-spacing: -1px;
+
+      @include respond-to('tablet') {
+        font-size: 3rem;
+      }
+    }
+  }
+
+  // BENTO BOX GRID
+  .bentoGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+
+    @include respond-to('desktop') {
+      grid-template-columns: 1.2fr 1fr; // Columna izquierda más ancha
+      grid-template-rows: repeat(2, auto);
+    }
+  }
+}
+
+// 1. TARJETA GIGANTE (UBICACIÓN)
+.locationCard {
+  position: relative;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  min-height: 400px;
+  display: flex;
+  align-items: flex-end;
+  padding: 3rem 2.5rem;
+
+  @include respond-to('desktop') {
+    grid-row: span 2; // Ocupa las dos filas de la derecha
+  }
+
+  .bgImage {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 1;
+
+    img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(
+        to top, 
+        rgba(15, 23, 42, 0.95) 0%, 
+        rgba(15, 23, 42, 0.4) 100%
+      );
+    }
+  }
+
+  &:hover .bgImage img {
+    transform: scale(1.05);
+  }
+
+  .content {
+    position: relative;
+    z-index: 2;
+    color: $color-white;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    .iconBox {
+      background: $color-primary;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(202, 76, 91, 0.4);
+    }
+
+    h3 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      line-height: 1.1;
+    }
+
+    p {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    .mapBtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: $color-white;
+      color: $color-dark;
+      padding: 1rem 1.8rem;
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      width: fit-content;
+
+      &:hover {
+        background: $color-primary;
+        color: $color-white;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(202, 76, 91, 0.3);
+      }
+    }
+  }
+}
+
+// ESTILOS COMPARTIDOS PARA TARJETAS DERECHAS
+.hoursCard, .coverageCard {
+  background: $color-white;
+  border-radius: $radius-lg;
+  padding: 2.5rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+  border: 1px solid rgba(0,0,0,0.03);
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+  }
+
+  .cardHeader {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+
+    .icon {
+      color: $color-primary;
+    }
+
+    h3 {
+      font-size: 1.35rem;
+      color: $color-dark;
+      font-weight: 800;
+    }
+  }
+}
+
+// 2. TARJETA APILADA (HORARIOS)
+.hoursCard {
+  .scheduleList {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      padding-bottom: 1rem;
+
+      &:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .mutedIcon {
+        color: $color-text-muted;
+        margin-right: 0.5rem;
+      }
+
+      span {
+        color: $color-text-muted;
+        font-weight: 500;
+        font-size: 0.95rem;
+        flex: 1;
+      }
+
+      strong {
+        color: $color-dark;
+        font-weight: 700;
+        font-size: 0.95rem;
+
+        &.highlight {
+          color: $color-primary; // Resalta el 24/7
+        }
+      }
+    }
+  }
+}
+
+// 3. TARJETA APILADA (COBERTURA)
+.coverageCard {
+  p {
+    color: $color-text-muted;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+
+    span {
+      background: rgba(0,0,0,0.04);
+      color: $color-text-muted;
+      padding: 0.5rem 1rem;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: rgba(0,0,0,0.08);
+        color: $color-dark;
+      }
+
+      &.badgeActive {
+        background: rgba(202, 76, 91, 0.1);
+        color: $color-primary;
+        border: 1px solid rgba(202, 76, 91, 0.2);
+      }
+    }
+  }
+}

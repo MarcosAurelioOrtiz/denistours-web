@@ -1,0 +1,26 @@
+// src/styles/_variables.scss
+
+// Colores Principales
+$color-primary: rgb(202, 76, 91);       
+$color-primary-hover: #B33E4D;         
+$color-secondary: #1E293B;             
+
+// Fondos y Superficies
+$color-white: #FFFFFF;                 
+$color-light: #F8FAFC;                 
+
+// Textos
+$color-dark: #1E293B;                  
+$color-text-muted: #64748B;            
+
+// Opacidades y Efectos Vidrio
+$glass-bg: rgba(30, 41, 59, 0.65);
+$glass-border: rgba(255, 255, 255, 0.15);
+
+// BORDES (Aquí estaba el error, faltaban estas variables)
+$radius-sm: 8px;
+$radius-md: 16px;
+$radius-lg: 24px;
+
+// TRANSICIONES
+$transition-fast: 0.25s ease-in-out;

@@ -1,0 +1,342 @@
+// src/components/Header/Header.module.scss
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 1.25rem 2rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  background: transparent;
+
+  &.scrolled {
+    background-color: rgba(15, 23, 42, 0.95);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+    
+    padding: 0.85rem 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    font-size: 1.7rem;
+    font-weight: 900;
+    color: $color-white;
+    text-decoration: none;
+    letter-spacing: -0.5px;
+    position: relative;
+    z-index: 1001; 
+    
+    span {
+      color: $color-primary;
+    }
+  }
+
+  .nav {
+    display: none;
+
+    @include respond-to('tablet') {
+      display: flex;
+      align-items: center;
+      gap: 2.2rem;
+    }
+
+    a {
+      color: $color-white;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      opacity: 0.8;
+      position: relative;
+      transition: opacity $transition-fast, color $transition-fast;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0%;
+        height: 2px;
+        background-color: $color-primary;
+        transition: width $transition-fast;
+        border-radius: 2px;
+      }
+
+      &:hover {
+        opacity: 1;
+        color: $color-white;
+        &::after { width: 100%; }
+      }
+
+      // ESTADO ACTIVO (Página actual en Desktop)
+      &.active {
+        opacity: 1;
+        font-weight: 600;
+        
+        &::after {
+          width: 100%; // La barrita roja se queda fija al 100%
+        }
+      }
+    }
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+    z-index: 1001; 
+  }
+
+  .desktopOnly {
+    display: none; 
+
+    @include respond-to('tablet') {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+  }
+
+  .customLang {
+    position: relative;
+
+    .selectedLang {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.45rem 0.8rem;
+      border-radius: 100px; 
+      color: $color-white;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all $transition-fast;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.25);
+      }
+    }
+
+    .langDropdown {
+      position: absolute;
+      top: 120%;
+      right: 0;
+      background: $color-white; 
+      border-radius: $radius-md;
+      padding: 0.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      min-width: 130px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+
+      button {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: transparent;
+        border: none;
+        color: $color-dark;
+        padding: 0.6rem 0.8rem;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-align: left;
+        transition: background $transition-fast;
+
+        &:hover {
+          background: rgba(0, 0, 0, 0.05);
+          color: $color-primary;
+        }
+      }
+    }
+  }
+
+  .ctaBtn {
+    background: $color-primary;
+    color: $color-white;
+    padding: 0.65rem 1.35rem;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(202, 76, 91, 0.35);
+    transition: all $transition-fast;
+
+    &:hover {
+      background: $color-primary-hover;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(202, 76, 91, 0.5);
+    }
+  }
+
+  .mobileToggle {
+    display: flex;
+    background: transparent;
+    border: none;
+    color: $color-white;
+    cursor: pointer;
+    padding: 0.5rem;
+    margin-right: -0.5rem;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.3s ease;
+
+    &:active {
+      transform: scale(0.9);
+    }
+
+    @include respond-to('tablet') {
+      display: none;
+    }
+  }
+}
+
+// ------------------------------
+// MENÚ MÓVIL 
+// ------------------------------
+.mobileMenu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.98);
+  -webkit-backdrop-filter: blur(15px);
+  backdrop-filter: blur(15px); 
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-20px) scale(0.98);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  &.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+  }
+
+  .mobileContent {
+    width: 100%;
+    max-width: 400px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .mobileNav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    width: 100%;
+
+    a {
+      color: $color-white;
+      font-size: 1.6rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color $transition-fast;
+      opacity: 0.8;
+      
+      &:hover { color: $color-primary; opacity: 1; }
+
+      // ESTADO ACTIVO (Página actual en Móvil)
+      &.activeMobile {
+        color: $color-primary;
+        font-weight: 800;
+        opacity: 1;
+      }
+    }
+  }
+
+  .mobileDivider {
+    width: 40px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    margin: 2.5rem 0;
+  }
+
+  .mobileLangOptions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+
+    .mobileLangTitle {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .langButtons {
+      display: flex;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 100px;
+      padding: 0.3rem;
+
+      button {
+        background: transparent;
+        border: none;
+        color: $color-white;
+        padding: 0.6rem 1.5rem;
+        border-radius: 100px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+
+        &.activeLang {
+          background: $color-primary;
+          box-shadow: 0 4px 10px rgba(202, 76, 91, 0.3);
+        }
+      }
+    }
+  }
+
+  .ctaBtnMobile {
+    background: $color-white;
+    color: $color-dark;
+    width: 100%;
+    text-align: center;
+    padding: 1rem;
+    border-radius: 100px;
+    font-weight: 800;
+    font-size: 1.05rem;
+    text-decoration: none;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    
+    &:hover {
+      background: $color-primary;
+      color: $color-white;
+    }
+  }
+}

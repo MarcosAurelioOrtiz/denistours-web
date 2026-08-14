@@ -1,0 +1,342 @@
+// src/app/nosotros/nosotros.module.scss
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.aboutPage {
+  background-color: $color-white;
+  min-height: 100vh;
+  padding-bottom: 6rem;
+}
+
+// Banner Superior Estilo Premium
+.heroBanner {
+  position: relative;
+  
+  // Separamos el background para arreglar el bug de la imagen en móviles
+  background-image: linear-gradient(
+    to bottom, 
+    rgba(15, 23, 42, 0.95) 0%, 
+    rgba(15, 23, 42, 0.6) 100%
+  ), url('/HeroBannerNosotros.png');
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  
+  // POR DEFECTO EN MÓVILES: Comportamiento normal para que no se descuadre
+  background-attachment: scroll; 
+  
+  // ESTANDARIZACIÓN DE ALTURA (Mismo tamaño en móviles)
+  min-height: 480px; 
+  padding: 8rem 1.5rem 3rem 1.5rem; 
+  
+  text-align: center;
+  color: $color-white;
+  margin-bottom: 6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-bottom-left-radius: 40px; 
+  border-bottom-right-radius: 40px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+
+  @include respond-to('tablet') {
+    min-height: 550px; // Altura exacta compartida para computadoras
+    background-attachment: fixed; // Activamos el efecto Parallax solo en PC
+  }
+  
+  .badge {
+    background: transparent; 
+    color: $color-primary;
+    padding: 0.6rem 1.5rem;
+    border-radius: 100px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+    backdrop-filter: blur(4px);
+  }
+
+  h1 {
+    font-size: 3.2rem;
+    font-weight: 900;
+    margin-bottom: 1.5rem;
+    letter-spacing: -1.5px;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.3);
+
+    @include respond-to('tablet') {
+      font-size: 4.8rem;
+    }
+  }
+
+  p {
+    font-size: 1.15rem;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 650px;
+    margin: 0 auto;
+    line-height: 1.7;
+    font-weight: 400;
+  }
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+// ------------------------------
+// SECCIÓN: NUESTRA HISTORIA
+// ------------------------------
+.storySection {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+  margin-bottom: 8rem;
+  align-items: center;
+
+  @include respond-to('desktop') {
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+  }
+
+  .textContent {
+    .title {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: $color-dark;
+      margin-bottom: 1.5rem;
+      letter-spacing: -1px;
+    }
+
+    .divider {
+      width: 60px;
+      height: 4px;
+      background: $color-primary;
+      border-radius: 2px;
+      margin-bottom: 2rem;
+    }
+
+    p {
+      color: $color-text-muted;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(0,0,0,0.06);
+
+      .statItem {
+        display: flex;
+        flex-direction: column;
+
+        strong {
+          font-size: 2rem;
+          font-weight: 900;
+          color: $color-primary;
+          line-height: 1;
+          margin-bottom: 0.5rem;
+        }
+
+        span {
+          font-size: 0.85rem;
+          color: $color-text-muted;
+          font-weight: 600;
+          text-transform: uppercase;
+        }
+      }
+    }
+  }
+
+  .imageContent {
+    position: relative;
+    border-radius: $radius-lg;
+    overflow: visible;
+
+    img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      aspect-ratio: 4/5;
+      border-radius: $radius-lg;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    .floatingCard {
+      position: absolute;
+      bottom: -2rem;
+      left: -1rem;
+      background: $color-white;
+      padding: 1.5rem;
+      border-radius: $radius-md;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      border: 1px solid rgba(0,0,0,0.04);
+      z-index: 2;
+
+      @include respond-to('tablet') {
+        left: -3rem;
+        padding: 1.8rem;
+      }
+
+      .icon {
+        color: $color-primary;
+      }
+
+      strong {
+        display: block;
+        color: $color-dark;
+        font-size: 1.1rem;
+        font-weight: 800;
+      }
+
+      span {
+        color: $color-text-muted;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+// ------------------------------
+// SECCIÓN: VALORES (DISEÑO PREMIUM OSCURO)
+// ------------------------------
+.valuesSection {
+  background: #0F172A; // Azul noche súper elegante
+  padding: 6rem 2rem;
+  border-radius: 40px; // Bordes orgánicos y modernos
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+
+  @include respond-to('tablet') {
+    padding: 7rem 4rem;
+  }
+
+  .headerCentered {
+    text-align: center;
+    margin-bottom: 5rem;
+
+    .subtitle {
+      color: $color-primary;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: $color-white; // Letras blancas para el fondo oscuro
+      margin-bottom: 1rem;
+      letter-spacing: -1px;
+    }
+
+    p {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 1.15rem;
+      max-width: 550px;
+      margin: 0 auto;
+    }
+  }
+
+  .valuesGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+
+    @include respond-to('tablet') {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+    }
+  }
+
+  // Tarjeta Oscura Estilo Glassmorphism
+  .valueCard {
+    background: rgba(255, 255, 255, 0.03); // Fondo casi transparente
+    border: 1px solid rgba(255, 255, 255, 0.05); // Borde de cristal
+    backdrop-filter: blur(10px);
+    padding: 3.5rem 2.5rem;
+    border-radius: $radius-lg;
+    text-align: left; // Alineación izquierda
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+    // Número gigante de fondo
+    .watermark {
+      position: absolute;
+      top: -20px;
+      right: -10px;
+      font-size: 8rem;
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.02); // Súper tenue
+      line-height: 1;
+      pointer-events: none;
+      transition: all 0.5s ease;
+      z-index: 0;
+    }
+
+    &:hover {
+      transform: translateY(-10px);
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(202, 76, 91, 0.3); // El borde se ilumina del color primary
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+
+      .watermark {
+        color: rgba(202, 76, 91, 0.05); // El número se tiñe un poco de terracota
+        transform: scale(1.05);
+      }
+
+      .iconWrapper {
+        background: $color-primary;
+        color: $color-white;
+        transform: scale(1.1);
+      }
+    }
+
+    .iconWrapper {
+      width: 65px;
+      height: 65px;
+      margin-bottom: 2rem;
+      border-radius: 18px; // Forma de "Squircle"
+      background: rgba(202, 76, 91, 0.15);
+      color: $color-primary;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.4s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: $color-white;
+      margin-bottom: 1.2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    p {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+    }
+  }
+}

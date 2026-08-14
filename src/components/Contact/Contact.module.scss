@@ -1,0 +1,166 @@
+// src/components/Contact/Contact.module.scss
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.contactSection {
+  padding: 6rem 1.5rem;
+  background-color: $color-white;
+
+  .container {
+    max-width: 1100px; // Un poco más ajustado para que el formulario no sea kilométrico
+    margin: 0 auto;
+  }
+}
+
+.splitCard {
+  display: grid;
+  grid-template-columns: 1fr;
+  background: $color-white;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+
+  @include respond-to('desktop') {
+    grid-template-columns: 1fr 1.3fr; // El formulario (derecha) es un poco más ancho
+  }
+}
+
+// Lado Izquierdo: Mensaje Cálido
+.leftPanel {
+  background: $color-primary; // Tu color rojo/terracota
+  color: $color-white;
+  padding: 3rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  h3 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    opacity: 0.9;
+    margin-bottom: 3rem;
+  }
+
+  .contactInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    .infoItem {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 1rem;
+      font-weight: 500;
+
+      .iconBox {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 0.8rem;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+  }
+}
+
+// Lado Derecho: Formulario
+.rightPanel {
+  padding: 3rem 2.5rem;
+  background: $color-white;
+
+  .formTitle {
+    font-size: 1.4rem;
+    color: $color-dark;
+    font-weight: 800;
+    margin-bottom: 2rem;
+  }
+
+  .form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+
+    @include respond-to('tablet') {
+      grid-template-columns: 1fr 1fr; // En tablet y PC, pone 2 campos por fila
+    }
+
+    .fullWidth {
+      grid-column: 1 / -1; // Obliga al campo a ocupar todo el ancho
+    }
+
+    .inputGroup {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+
+      label {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: $color-dark;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      input, textarea, select {
+        width: 100%;
+        padding: 1rem;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        border-radius: $radius-sm;
+        font-family: inherit;
+        font-size: 1rem;
+        color: $color-dark;
+        background: #F8FAFC;
+        transition: all 0.3s ease;
+
+        &::placeholder {
+          color: #94A3B8;
+        }
+
+        &:focus {
+          outline: none;
+          border-color: $color-primary;
+          background: $color-white;
+          box-shadow: 0 0 0 4px rgba(202, 76, 91, 0.1);
+        }
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+    }
+
+    .submitBtn {
+      background: $color-dark; // Botón oscuro para contrastar con el panel izquierdo
+      color: $color-white;
+      border: none;
+      padding: 1.2rem;
+      border-radius: $radius-sm;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      transition: all 0.3s ease;
+      margin-top: 1rem;
+
+      &:hover {
+        background: $color-primary; // Al pasar el cursor, se vuelve rojo/terracota
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(202, 76, 91, 0.3);
+      }
+    }
+  }
+}
